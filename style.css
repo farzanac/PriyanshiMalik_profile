@@ -1,0 +1,230 @@
+
+/* 
+COLOR VARIABLES
+Define colors once here, then reuse them with var(--name).
+Change a value here and it updates everywhere on the page. */
+
+:root {
+--bg: #eef2f4; /* page background behind the resume */
+--paper: #ffffff; /* background of the resume itself */
+--ink: #1d2b36; /* main text color */
+--muted: #5b6b76; /* softer grey-blue for dates and details */
+--line: #d5dee3; /* light lines under headings */
+--accent: #2f6f8f; /* blue used for headings and links */
+--side: #1f3a4d; /* dark sidebar background */
+--side-text: #e6eef2; /* light text on the sidebar */
+}
+
+
+/* ----------------------------------------------------------
+GLOBAL RESET
+Makes width/height include padding and borders, which
+makes sizing much easier to predict.
+---------------------------------------------------------- */
+* {
+box-sizing: border-box;
+}
+
+
+/* ----------------------------------------------------------
+BODY
+Sets the default look for the whole page.
+---------------------------------------------------------- */
+body {
+margin: 0; /* remove the browser's default gap */
+background: var(--bg);
+color: var(--ink);
+font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* uses the font your device already has */
+line-height: 1.6; /* space between lines of text */
+}
+
+
+/* ----------------------------------------------------------
+PAGE LAYOUT
+Grid splits the resume into two columns:
+a fixed 280px sidebar and a main area that fills the rest.
+---------------------------------------------------------- */
+.page {
+display: grid;
+grid-template-columns: 280px 1fr; /* 1fr = "take the remaining space" */
+max-width: 960px; /* stops the resume getting too wide */
+margin: 2rem auto; /* space above/below; auto centers it */
+background: var(--paper);
+box-shadow: 0 2px 16px rgba(31, 58, 77, 0.12); /* soft shadow so it looks like a sheet of paper */
+}
+
+
+/* ----------------------------------------------------------
+SIDEBAR (left column)
+---------------------------------------------------------- */
+.sidebar {
+background: var(--side);
+color: var(--side-text);
+padding: 2.5rem 1.75rem; /* space inside: top/bottom, left/right */
+}
+
+/* Your name */
+.sidebar h1 {
+font-family: Georgia, "Iowan Old Style", serif; /* serif font for a classic look */
+font-size: 2rem;
+line-height: 1.15; /* tighter spacing for large text */
+margin: 0 0 0.25rem;
+}
+
+/* Job title under your name */
+.role {
+margin: 0 0 2rem;
+color: #a9c3d1; /* lighter blue so it's less prominent than the name */
+}
+
+/* Sidebar headings: Contact, Skills, Languages */
+.sidebar h2 {
+font-size: 1rem;
+margin: 0 0 0.5rem;
+padding-bottom: 0.35rem;
+border-bottom: 1px solid rgba(255, 255, 255, 0.25); /* faint white line */
+}
+
+/* Space between each sidebar group */
+.sidebar section {
+margin-bottom: 1.75rem;
+}
+
+/* Lists with no bullet points (contact info, skills, languages) */
+.plain {
+list-style: none; /* removes the bullets */
+margin: 0;
+padding: 0; /* removes the default left indent */
+}
+
+.plain li {
+margin-bottom: 0.3rem;
+}
+
+/* Links in the sidebar use the light text color */
+.sidebar a {
+color: var(--side-text);
+}
+
+
+/* ----------------------------------------------------------
+MAIN CONTENT (right column)
+---------------------------------------------------------- */
+.content {
+padding: 2.5rem 2.5rem 2rem; /* top, left/right, bottom */
+}
+
+/* Space between About, Experience, Education, Projects */
+.content section {
+margin-bottom: 2rem;
+}
+
+/* Section headings in the main column */
+.content h2 {
+font-family: Georgia, "Iowan Old Style", serif;
+font-size: 1.35rem;
+color: var(--accent);
+margin: 0 0 0.75rem;
+padding-bottom: 0.4rem;
+border-bottom: 2px solid var(--line); /* line under each heading */
+}
+
+
+/* ----------------------------------------------------------
+ENTRIES (each job, school, or project)
+---------------------------------------------------------- */
+.entry {
+margin-bottom: 1.25rem;
+}
+
+/* Row holding the job title (left) and the dates (right) */
+.entry-head {
+display: flex; /* places items side by side */
+justify-content: space-between; /* pushes title left, dates right */
+align-items: baseline; /* lines up the text along the bottom */
+gap: 1rem;
+}
+
+/* Job title / school name / project name */
+.entry h3 {
+font-size: 1.05rem;
+margin: 0;
+}
+
+/* Date range, like "2022 – Present" */
+.dates {
+color: var(--muted);
+font-size: 0.9rem;
+white-space: nowrap; /* keeps the dates on one line */
+}
+
+/* Company or school name under the title */
+.where {
+margin: 0 0 0.35rem;
+color: var(--muted);
+}
+
+/* Bullet points describing what you did */
+.entry ul {
+margin: 0;
+padding-left: 1.2rem; /* indent so bullets sit neatly */
+}
+
+.entry p {
+margin: 0.2rem 0 0;
+}
+
+
+/* ----------------------------------------------------------
+LINKS
+---------------------------------------------------------- */
+.content a {
+color: var(--accent);
+text-decoration-thickness: 1px; /* thinner underline */
+text-underline-offset: 2px; /* small gap between text and underline */
+}
+
+/* Outline shown when someone tabs to a link with the keyboard.
+Helpful for accessibility, so it's best to keep this. */
+a:focus-visible {
+outline: 2px solid var(--accent);
+outline-offset: 2px;
+}
+
+
+/* ----------------------------------------------------------
+MOBILE LAYOUT
+Applies only on screens 720px wide or narrower (phones).
+---------------------------------------------------------- */
+@media (max-width: 720px) {
+.page {
+grid-template-columns: 1fr; /* one column: sidebar stacks above content */
+margin: 0; /* use the full screen width */
+}
+
+.content {
+padding: 1.75rem 1.25rem; /* slightly less padding on small screens */
+}
+
+.entry-head {
+flex-direction: column; /* stack the title above the dates */
+gap: 0;
+}
+}
+
+
+/* ----------------------------------------------------------
+PRINT STYLES
+Applies only when printing or saving as PDF.
+Removes the grey background and shadow to save ink.
+---------------------------------------------------------- */
+@media print {
+body {
+background: #fff;
+}
+
+.page {
+box-shadow: none;
+margin: 0;
+}
+}
