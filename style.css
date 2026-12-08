@@ -1,18 +1,22 @@
 
-/* 
+/* ----------------------------------------------------------
 COLOR VARIABLES
 Define colors once here, then reuse them with var(--name).
-Change a value here and it updates everywhere on the page. */
-
+Change a value here and it updates everywhere on the page.
+---------------------------------------------------------- */
 :root {
---bg: #eef2f4; /* page background behind the resume */
---paper: #ffffff; /* background of the resume itself */
---ink: #1d2b36; /* main text color */
---muted: #5b6b76; /* softer grey-blue for dates and details */
---line: #d5dee3; /* light lines under headings */
---accent: #2f6f8f; /* blue used for headings and links */
---side: #1f3a4d; /* dark sidebar background */
---side-text: #e6eef2; /* light text on the sidebar */
+--bg: #cfc0f5; /* lilac background behind the poster */
+--paper: #fff7fb; /* the poster sheet itself */
+--ink: #4a3b5c; /* dark plum used for text and outlines */
+--muted: #7a6a8c; /* softer plum for small details */
+--accent: #ff7eb6; /* bright pink for the name shadow and dots */
+
+/* Card colors */
+--pink: #ffd9e8;
+--butter: #fff0b8;
+--mint: #cff3e1;
+--lilac: #e3dafc;
+--sky: #d3ebff;
 }
 
 
@@ -28,105 +32,137 @@ box-sizing: border-box;
 
 /* ----------------------------------------------------------
 BODY
-Sets the default look for the whole page.
+Sets the default look for the whole page and centers
+the poster on the screen.
 ---------------------------------------------------------- */
 body {
-margin: 0; /* remove the browser's default gap */
+margin: 0;
+min-height: 100vh; /* at least the full screen height */
+display: grid;
+place-items: center; /* centers the poster both ways */
+padding: 1.5rem;
 background: var(--bg);
 color: var(--ink);
-font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* uses the font your device already has */
-line-height: 1.6; /* space between lines of text */
+font-family: "Nunito", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif; /* rounded, friendly font */
+line-height: 1.5;
 }
 
 
 /* ----------------------------------------------------------
-PAGE LAYOUT
-Grid splits the resume into two columns:
-a fixed 280px sidebar and a main area that fills the rest.
+THE POSTER
+One big rounded sheet. Grid splits it into 3 columns,
+and each card sits in the grid.
 ---------------------------------------------------------- */
-.page {
+.poster {
+width: 100%;
+max-width: 1000px; /* keeps the poster from getting too wide */
 display: grid;
-grid-template-columns: 280px 1fr; /* 1fr = "take the remaining space" */
-max-width: 960px; /* stops the resume getting too wide */
-margin: 2rem auto; /* space above/below; auto centers it */
-background: var(--paper);
-box-shadow: 0 2px 16px rgba(31, 58, 77, 0.12); /* soft shadow so it looks like a sheet of paper */
+grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+gap: 1rem; /* space between cards */
+padding: 1.75rem;
+background-color: var(--paper);
+/* Polka dots: a tiny pink circle repeated every 24px */
+background-image: radial-gradient(#ffc2dc 2px, transparent 2.5px);
+background-size: 24px 24px;
+border: 4px solid var(--ink); /* thick outline */
+border-radius: 32px; /* very round corners */
+box-shadow: 8px 8px 0 var(--ink); /* solid offset shadow, like a sticker */
 }
 
 
 /* ----------------------------------------------------------
-SIDEBAR (left column)
+TITLE (name, role, contact chips)
 ---------------------------------------------------------- */
-.sidebar {
-background: var(--side);
-color: var(--side-text);
-padding: 2.5rem 1.75rem; /* space inside: top/bottom, left/right */
+.title {
+grid-column: 1 / -1; /* stretch across all 3 columns */
+display: flex; /* name on the left, chips on the right */
+justify-content: space-between;
+align-items: flex-end;
+gap: 1rem;
+flex-wrap: wrap; /* lets items drop to a new line on small screens */
+padding: 0.25rem 0.5rem 0.5rem;
+}
+
+/* Tilted "hi, I'm" sticker */
+.sticker {
+display: inline-block;
+margin: 0 0 0.5rem;
+padding: 0.15rem 0.9rem;
+background: var(--accent);
+color: #fff;
+font-family: "Fredoka", ui-rounded, "Arial Rounded MT Bold", sans-serif;
+font-weight: 600;
+border: 3px solid var(--ink);
+border-radius: 999px; /* a huge radius makes a pill shape */
+transform: rotate(-4deg); /* tilts it a little */
 }
 
 /* Your name */
-.sidebar h1 {
-font-family: Georgia, "Iowan Old Style", serif; /* serif font for a classic look */
-font-size: 2rem;
-line-height: 1.15; /* tighter spacing for large text */
-margin: 0 0 0.25rem;
-}
-
-/* Job title under your name */
-.role {
-margin: 0 0 2rem;
-color: #a9c3d1; /* lighter blue so it's less prominent than the name */
-}
-
-/* Sidebar headings: Contact, Skills, Languages */
-.sidebar h2 {
-font-size: 1rem;
-margin: 0 0 0.5rem;
-padding-bottom: 0.35rem;
-border-bottom: 1px solid rgba(255, 255, 255, 0.25); /* faint white line */
-}
-
-/* Space between each sidebar group */
-.sidebar section {
-margin-bottom: 1.75rem;
-}
-
-/* Lists with no bullet points (contact info, skills, languages) */
-.plain {
-list-style: none; /* removes the bullets */
+.title h1 {
 margin: 0;
-padding: 0; /* removes the default left indent */
+font-family: "Fredoka", ui-rounded, "Arial Rounded MT Bold", sans-serif;
+font-size: clamp(2.5rem, 7vw, 4.5rem); /* grows and shrinks with the screen width */
+line-height: 1;
+text-shadow: 4px 4px 0 var(--accent); /* pink shadow behind the letters */
 }
 
-.plain li {
-margin-bottom: 0.3rem;
-}
-
-/* Links in the sidebar use the light text color */
-.sidebar a {
-color: var(--side-text);
+.role {
+margin: 0.5rem 0 0;
+color: var(--muted);
+font-weight: 700;
 }
 
 
 /* ----------------------------------------------------------
-MAIN CONTENT (right column)
+CONTACT CHIPS
 ---------------------------------------------------------- */
-.content {
-padding: 2.5rem 2.5rem 2rem; /* top, left/right, bottom */
+.chips {
+list-style: none; /* removes the bullets */
+margin: 0;
+padding: 0;
+display: flex;
+flex-wrap: wrap;
+gap: 0.5rem;
+max-width: 420px;
 }
 
-/* Space between About, Experience, Education, Projects */
-.content section {
-margin-bottom: 2rem;
+.chips li {
+padding: 0.25rem 0.8rem;
+background: #fff;
+border: 2px solid var(--ink);
+border-radius: 999px;
+font-size: 0.9rem;
 }
 
-/* Section headings in the main column */
-.content h2 {
-font-family: Georgia, "Iowan Old Style", serif;
+
+/* ----------------------------------------------------------
+CARDS
+Each section is a rounded, outlined card.
+---------------------------------------------------------- */
+.card {
+padding: 1.1rem 1.25rem;
+border: 3px solid var(--ink);
+border-radius: 22px;
+box-shadow: 4px 4px 0 var(--ink); /* small sticker-style shadow */
+}
+
+/* The Experience card is twice as wide as the others */
+.wide {
+grid-column: span 2;
+}
+
+/* Card background colors (set by the class names in the HTML) */
+.pink { background: var(--pink); }
+.butter { background: var(--butter); }
+.mint { background: var(--mint); }
+.lilac { background: var(--lilac); }
+.sky { background: var(--sky); }
+
+/* Card headings */
+.card h2 {
+margin: 0 0 0.6rem;
+font-family: "Fredoka", ui-rounded, "Arial Rounded MT Bold", sans-serif;
 font-size: 1.35rem;
-color: var(--accent);
-margin: 0 0 0.75rem;
-padding-bottom: 0.4rem;
-border-bottom: 2px solid var(--line); /* line under each heading */
 }
 
 
@@ -134,81 +170,122 @@ border-bottom: 2px solid var(--line); /* line under each heading */
 ENTRIES (each job, school, or project)
 ---------------------------------------------------------- */
 .entry {
-margin-bottom: 1.25rem;
+margin-bottom: 0.9rem;
+}
+
+.entry:last-child {
+margin-bottom: 0; /* no extra gap after the last one */
 }
 
 /* Row holding the job title (left) and the dates (right) */
 .entry-head {
-display: flex; /* places items side by side */
-justify-content: space-between; /* pushes title left, dates right */
-align-items: baseline; /* lines up the text along the bottom */
-gap: 1rem;
+display: flex;
+justify-content: space-between;
+align-items: baseline;
+gap: 0.75rem;
 }
 
-/* Job title / school name / project name */
 .entry h3 {
-font-size: 1.05rem;
 margin: 0;
+font-size: 1rem;
 }
 
-/* Date range, like "2022 – Present" */
 .dates {
-color: var(--muted);
-font-size: 0.9rem;
+flex-shrink: 0; /* keeps the dates from being squashed */
+padding: 0 0.6rem;
+background: #fff;
+border: 2px solid var(--ink);
+border-radius: 999px;
+font-size: 0.8rem;
+font-weight: 700;
 white-space: nowrap; /* keeps the dates on one line */
 }
 
-/* Company or school name under the title */
-.where {
-margin: 0 0 0.35rem;
-color: var(--muted);
-}
-
-/* Bullet points describing what you did */
+/* Bullet points inside an entry */
 .entry ul {
-margin: 0;
-padding-left: 1.2rem; /* indent so bullets sit neatly */
+margin: 0.3rem 0 0;
+padding-left: 1.2rem;
+font-size: 0.92rem;
 }
 
 .entry p {
-margin: 0.2rem 0 0;
+margin: 0.1rem 0 0;
+}
+
+/* Small, softer text */
+.small {
+margin: 0.4rem 0 0;
+font-size: 0.88rem;
+color: var(--muted);
+}
+
+.entry .small {
+margin: 0.1rem 0 0;
+}
+
+
+/* ----------------------------------------------------------
+SKILL PILLS
+---------------------------------------------------------- */
+.pills {
+list-style: none;
+margin: 0;
+padding: 0;
+display: flex;
+flex-wrap: wrap; /* pills wrap to the next line when full */
+gap: 0.4rem;
+}
+
+.pills li {
+padding: 0.1rem 0.75rem;
+background: #fff;
+border: 2px solid var(--ink);
+border-radius: 999px;
+font-size: 0.9rem;
+font-weight: 700;
 }
 
 
 /* ----------------------------------------------------------
 LINKS
 ---------------------------------------------------------- */
-.content a {
-color: var(--accent);
-text-decoration-thickness: 1px; /* thinner underline */
-text-underline-offset: 2px; /* small gap between text and underline */
+a {
+color: var(--ink);
+text-decoration-color: var(--accent); /* pink underline */
+text-decoration-thickness: 2px;
+text-underline-offset: 3px; /* small gap between text and underline */
 }
 
 /* Outline shown when someone tabs to a link with the keyboard.
 Helpful for accessibility, so it's best to keep this. */
 a:focus-visible {
-outline: 2px solid var(--accent);
+outline: 3px solid var(--accent);
 outline-offset: 2px;
 }
 
 
 /* ----------------------------------------------------------
 MOBILE LAYOUT
-Applies only on screens 720px wide or narrower (phones).
+Applies only on screens 800px wide or narrower.
+The poster becomes one column and you scroll down.
 ---------------------------------------------------------- */
-@media (max-width: 720px) {
-.page {
-grid-template-columns: 1fr; /* one column: sidebar stacks above content */
-margin: 0; /* use the full screen width */
+@media (max-width: 800px) {
+body {
+padding: 0.75rem;
 }
 
-.content {
-padding: 1.75rem 1.25rem; /* slightly less padding on small screens */
+.poster {
+grid-template-columns: 1fr; /* one column */
+padding: 1rem;
+}
+
+.wide {
+grid-column: auto; /* no need to be wider now */
 }
 
 .entry-head {
 flex-direction: column; /* stack the title above the dates */
-gap: 0;
+gap: 0.2rem;
 }
 }
 
@@ -216,15 +293,15 @@ gap: 0;
 /* ----------------------------------------------------------
 PRINT STYLES
 Applies only when printing or saving as PDF.
-Removes the grey background and shadow to save ink.
+Removes the lilac background and big shadow.
 ---------------------------------------------------------- */
 @media print {
 body {
 background: #fff;
+padding: 0;
 }
 
-.page {
+.poster {
 box-shadow: none;
-margin: 0;
 }
 }

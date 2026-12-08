@@ -13,45 +13,85 @@
 <h1>Priyanshi Malik</h1>
 <p class="role">You WANT to hire me!</p>
 
-<section>
-<h2>Skills</h2>
-<ul class="plain">
-<li>HTML &amp; CSS</li>
-<li>JavaScript</li>
-<li>React</li>
-<li>Accessibility</li>
-<li>Git</li>
-</ul>
-</section>
+<!-- About card -->
+    <section class="card pink">
+      <h2>About me ♡</h2>
+      <p>I build fast, friendly websites that are easy to use. I love turning rough designs into clean, working pages.</p>
+    </section>
 
-<main class="content">
+    <!-- Experience card (wider than the others) -->
+    <section class="card butter wide">
+      <h2>Experience ✎</h2>
 
-<section>
-<h2>About me</h2>
-<p>I build fast, accessible websites that are easy to use and easy to maintain. I enjoy turning rough designs into clean, working pages and helping teams ship with confidence.</p>
-</section>
+      <!-- Job 1. Copy an "article" block to add another job. -->
+      <article class="entry">
+        <!-- This row holds the job title on the left and the dates on the right -->
+        <div class="entry-head">
+          <h3>Front-End Developer · Brightside Studio</h3>
+          <span class="dates">2022 – Now</span>
+        </div>
+        <!-- ul is a list; each li is one bullet point -->
+        <ul>
+          <li>Launched 12 client websites with responsive layouts.</li>
+          <li>Made pages load 40% faster.</li>
+          <li>Mentored two junior developers.</li>
+        </ul>
+      </article>
 
-<section>
-<h2>Experience</h2>
+      <!-- Job 2 -->
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Web Design Intern · Northwind Agency</h3>
+          <span class="dates">2021 – 2022</span>
+        </div>
+        <ul>
+          <li>Built landing pages from Figma mockups.</li>
+          <li>Fixed browser bugs and improved mobile layouts.</li>
+        </ul>
+      </article>
+    </section>
 
-<article class="entry">
-<div class="entry-head">
-<h3>Front-End Developer</h3>
-<span class="dates">2022 – Present</span>
-</div>
-<p class="where">Brightside Studio, New York</p>
-<ul>
-<li>Built and launched 12 client websites with responsive layouts.</li>
-<li>Cut average page load time by 40% through image and code optimization.</li>
-<li>Mentored two junior developers.</li>
-</ul>
-</article>
+    <!-- Skills card: each skill is a small pill -->
+    <section class="card mint">
+      <h2>Skills ✦</h2>
+      <ul class="pills">
+        <!-- &amp; is how you write the & symbol in HTML -->
+        <li>HTML &amp; CSS</li>
+        <li>JavaScript</li>
+        <li>Accessibility</li>
+        <li>Git</li>
+      </ul>
+     
+    </section>
 
-</section>
+    <!-- Education card -->
+    <section class="card lilac">
+      <h2>Education ✿</h2>
+      <article class="entry">
+        <h3>B.S. in Computer Science</h3>
+        <p class="small">State University · 2017 – 2021</p>
+      </article>
+    </section>
+
+    <!-- Projects card -->
+    <section class="card sky">
+      <h2>Projects ☆</h2>
+
+      <!-- Replace the "#" in href with the real link to your project -->
+      <article class="entry">
+        <h3><a href="#">Trail Notes</a></h3>
+        <p class="small">A hike log with maps and photo uploads.</p>
+      </article>
+
+      <article class="entry">
+        <h3><a href="#">Pocket Budget</a></h3>
+        <p class="small">A budgeting tool that works offline.</p>
+      </article>
+    </section>
 
 
+  </main>
+  <!-- End of the poster -->
 
-</div>
-    
 </body>
 </html>
