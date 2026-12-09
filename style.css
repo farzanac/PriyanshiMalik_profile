@@ -4,7 +4,7 @@ font-family: "Open Sans";
 font-size: 15px;
 line-height: 1.8; /* space between lines of text */
 color: #3b1e2e;
-background: rgb(177, 121, 184);
+background: rgb(215, 163, 222);
 }
 
 /* Headings use the second font */
@@ -15,7 +15,8 @@ margin: 0;
 }
 
 a {
-color: #1a1a1a;
+color: #291622;
+font-family: "Open Sans";
 }
 
 /* ---------- 2. HEADER (photo, name, menu) ---------- */
