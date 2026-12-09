@@ -25,12 +25,7 @@ text-align: center;
 padding: 40px 20px 20px;
 }
 
-.photo {
-width: 140px;
-height: 140px;
-border-radius: 50%; /* 50% turns a square into a circle */
-object-fit: cover; /* crops the photo instead of squashing it */
-}
+
 
 h1 {
 font-size: 32px;
@@ -71,6 +66,14 @@ font-size: 24px;
 margin-bottom: 12px;
 }
 
+.profile-img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #afd6f4;
+  margin-bottom: 16px;
+}
 /* ---------- 5. PROJECT CARDS ---------- */
 .cards {
 display: grid; /* puts the cards in a grid */
